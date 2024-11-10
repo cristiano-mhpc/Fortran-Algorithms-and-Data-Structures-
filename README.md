@@ -11,24 +11,25 @@ and a "Fortran Playground" where you can try experiment with Fortran
 code without installing a Fortran compiler locally.
 
 ###Session 1: Modern Fortran Review (Part 1)
-- Set up a build system with CMake
 - Program structure, Variable declarations, intrinsic data types
-- Subroutines, Functions, Interfaces, Optional Arguments
-
-###Session 2: , Modern Fortran Review (Part 2)
-- Modules, Selective import, Visibility, Overloading
-- Derived Types
 - Dynamic Memory Management
-- Object Oriented Programming in Fortran, Pointers
+- Simple Fortran I/O
+- Subroutines, Functions, Interfaces, Optional Arguments
+- Modules, Selective import, Visibility, Overloading
 
-###Session 3: Big O Notation, Sorting, Introduction to (modern) CMake
+###Session 2: , Modern Fortran Review (Part 2), Introduction to (modern) CMake
+- Derived Types
+- Interfacing C and Fortran
+- Object Oriented Programming in Fortran, Pointers
+- Set up a build system with CMake
+
+###Session 3: Big O Notation, Sorting
 - Big O notation for computational complexity and memory use
 - Bubble Sort
 - Insertion Sort
 - Merge Sort
 - Quick Sort
 - Hybrid Sort
-- Set up a build system with CMake
 
 ###Session 4: Data Structures
 - Arrays, Vectors
