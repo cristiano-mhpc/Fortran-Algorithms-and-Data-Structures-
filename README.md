@@ -5,10 +5,12 @@ the provided reference material (Modern Fortran Tutorial, Descriptions culled
 from Wikipedia).
 
 As a preparation, you can read through the
-[Fortan Quickstart tutorial](https://fortran-lang.org/learn/quickstart/).
+[Fortran online learning resources](https://fortran-lang.org/learn/).
 This website also has reference documentation about Fortran intrinsics
 and a "Fortran Playground" where you can try experiment with Fortran
-code without installing a Fortran compiler locally.
+code without installing a Fortran compiler locally. For people with
+experience in Python, there also is a side-by-side comparison of Fortran
+with Python + NumPy (which is mostly implemented in Fortran, BTW).
 
 ###Session 1: Modern Fortran Review (Part 1)
 - Program structure, Variable declarations, intrinsic data types
