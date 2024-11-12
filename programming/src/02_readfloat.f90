@@ -2,9 +2,10 @@ PROGRAM readfloat
   IMPLICIT NONE
     
 ! declare variables 
-  REAL :: sum=0.0, checksum=0.0
+  REAL :: sum=0.0, checksum=0.0, abs_diff = 0.0, tolerance = 10e-5 
   INTEGER :: size, j
   REAL, DIMENSION(:), ALLOCATABLE::numbers
+
     
 ! read-in the size of the array and allocate 
   READ(*,*) size
@@ -18,13 +19,15 @@ PROGRAM readfloat
   END DO
     
   READ(*, *) checksum
-    
-  IF (checksum == sum) THEN
-  PRINT *, "The sum matches the checksum."
-  PRINT *, "The length of the array is: ", size 
+
+  abs_diff = abs(checksum-sum) 
+
+  IF (abs_diff <= tolerance ) THEN
+    PRINT *, "The sum matches the checksum."
+    PRINT *, "The length of the array is: ", size 
   ELSE
-  PRINT *, "The sum does not match the checksum."
-  PRINT *, "The expected sum and the computed sum are: ", checksum, sum
+    PRINT *, "The sum does not match the checksum."
+    PRINT *, "The expected sum and the computed sum are: ", checksum, sum
   END IF
     
 ! Deallocate numbers
