@@ -5,6 +5,7 @@ set(CMAKE_BUILD_TYPE RelWithDebInfo)
 
 add_executable(00_hello src/00_hello.f90)
 add_executable(01_readint src/01_readint.f90)
+add_executable(02_readfloat src/02_readfloat.f90)
 
 enable_testing()
 

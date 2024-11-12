@@ -13,7 +13,6 @@ IMPLICIT NONE
   READ(*,*) numbers(:)
 
   DO j=1,size
-    !READ(*, *) numbers(j)
     sum = sum + numbers(j) 
   END DO
 
@@ -27,7 +26,7 @@ IMPLICIT NONE
     PRINT *, "The expected sum and the computed sum are: ", checksum, sum
   END IF
 
-  !CLOSE(1)
+! Deallocate the numbers
   DEALLOCATE(numbers)
 
 
