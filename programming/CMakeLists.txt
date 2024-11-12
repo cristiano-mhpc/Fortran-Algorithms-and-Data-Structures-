@@ -4,6 +4,7 @@ project(project VERSION 1.0 LANGUAGES Fortran)
 set(CMAKE_BUILD_TYPE RelWithDebInfo)
 
 add_executable(00_hello src/00_hello.f90)
+add_executable(01_readint src/01_readint.f90)
 
 enable_testing()
 
