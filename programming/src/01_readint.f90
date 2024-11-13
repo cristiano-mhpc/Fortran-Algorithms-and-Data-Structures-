@@ -9,7 +9,7 @@ IMPLICIT NONE
   READ(*,*) size
   ALLOCATE (numbers(size))
   
-! read in the array elements with a do-loop
+! read in the array elements
   READ(*,*) numbers(:)
 
   DO j=1,size

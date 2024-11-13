@@ -7,7 +7,10 @@ add_executable(00_hello src/00_hello.f90)
 #add_executable(01_readint src/01_readint.f90)
 #add_executable(02_readfloat src/02_readfloat.f90)
 #add_executable(03_issort src/03_issort.f90)
-add_executable(04_issort src/04_issort.f90 modules/list_tools.f90)
+#add_executable(04_issort src/04_issort.f90 modules/list_tools.f90)
+#add_executable(05_issort src/05_issort.f90 modules/list_tools.f90)
+#add_executable(06_issort src/06_issort.f90 modules/list_tools.f90)
+add_executable(07_derived src/07_derived.f90 modules/list_tools.f90)
 
 enable_testing()
 
