@@ -11,6 +11,7 @@ add_executable(00_hello src/00_hello.f90)
 #add_executable(05_issort src/05_issort.f90 modules/list_tools.f90)
 #add_executable(06_issort src/06_issort.f90 modules/list_tools.f90)
 add_executable(07_derived src/07_derived.f90 modules/list_tools.f90)
+#add_executable(08_pairsort src/08_pairsort.f90 modules/list_types.f90 modules/list_tools.f90)
 
 enable_testing()
 

@@ -14,7 +14,7 @@ PROGRAM readint
   READ(*,*) numbers(:)
 
   ! Call the is_sorted function
-  IF (is_sorted_int(numbers,0)) THEN
+  IF (is_sorted_int(numbers,ascending)) THEN
     PRINT *, "The array is sorted in ascending manner."
   ELSE
     PRINT *, "The array is not sorted in ascending manner."
