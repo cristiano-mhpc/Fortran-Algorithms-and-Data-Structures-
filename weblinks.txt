@@ -1,0 +1,9 @@
+http://blog.reverberate.org/2014/09/what-every-computer-programmer-should.html
+http://blog.reverberate.org/2016/02/06/floating-point-demystified-part2.html
+http://floating-point-gui.de/
+https://cliutils.gitlab.io/modern-cmake/README.html
+https://hsf-training.github.io/hsf-training-cmake-webpage/01-intro/index.html
+https://learning.rc.virginia.edu/courses/fortran-introduction/
+https://fortran-lang.org/learn/
+https://www.joelonsoftware.com/2003/10/08/the-absolute-minimum-every-software-developer-absolutely-positively-must-know-about-unicode-and-character-sets-no-excuses/
+
