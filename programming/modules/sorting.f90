@@ -109,11 +109,13 @@ CONTAINS
 
   SUBROUTINE insertionsort(dat)
     IMPLICIT NONE 
-    REAL, DIMENSION(:), INTENT(INOUT)::dat
+    
+    REAL,DIMENSION(:),INTENT(INOUT)::dat
     INTEGER :: i,j,num
-    REAL ::current
+    REAL :: current
+    
+    !store the size of the array
     num = SIZE(dat,1)
-
     DO i=2, num
       current = dat(i)
       j = i-1
@@ -158,7 +160,7 @@ CONTAINS
   END SUBROUTINE merging
 
   SUBROUTINE mergesort(dat)
-    !A subroutin that performs merge sort, uses the merging() subroutine
+    !A subroutine that performs merge sort, uses the merging() subroutine
     IMPLICIT NONE 
 
     REAL, DIMENSION(:), INTENT(INOUT)::dat
@@ -196,41 +198,44 @@ CONTAINS
 
     REAL, DIMENSION(:), INTENT(INOUT)::dat
     REAL, DIMENSION(:), ALLOCATABLE:: aux !auxiliary array
-    INTEGER :: width ! number of elements in each subarray
+    INTEGER :: chunk ! number of elements in each subarray
     INTEGER :: num !hold the size of the array 
     INTEGER :: i,j,k,iter,begin,rem
     REAL :: current
 
+    chunk = 32
     num = SIZE(dat,1)
 
     !the number of iterations to do to sort chunks of 32 with insertsort 
-    iter = num/32
-    rem = num - iter*32
+    iter = num/chunk
+    rem = MOD(num,chunk)
 
     DO k=1,iter
-      begin = (k-1)*32 + 1
-      DO i= begin+1,begin + 31
-        current = dat(i)
-        j = i-1
-        DO  WHILE (j>0 .and. current < dat(j))
-          dat(j+1)=dat(j)
-          j=j-1
-        END DO
-        dat(j+1)=current
+      begin = (k-1)*chunk + 1
+      CALL insertionsort(dat(begin:begin+chunk-1))
+    END DO
+    
+    !insertsort on the remaining elements
+    begin = iter*chunk + 1
+    CALL insertionsort(dat(begin:begin+rem-1))
+
+    !implement a mergesort with with initial width=chunk
+    DO WHILE (chunk < num)
+      i=1
+      DO WHILE (i <= num)
+        CALL merging(dat, i, MIN(num+1, i+chunk), MIN(num+1, i+2*chunk), aux)
+        i=i+2*chunk
       END DO
+      
+      !update the data from the auxiliary
+      dat=aux
+
+      !double the chunks
+      chunk = 2*chunk
     END DO
 
-    !insert sort on the remaining elements
-    begin = iter*32 + 1
-    DO i=begin+1, begin + rem
-      current = dat(i)
-      j = i-1
-      DO  WHILE (j>0 .and. current < dat(j))
-        dat(j+1)=dat(j)
-        j=j-1
-      END DO
-      dat(j+1)=current
-    END DO
+
+
   
 
 

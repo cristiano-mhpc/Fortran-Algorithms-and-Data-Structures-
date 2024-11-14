@@ -17,7 +17,7 @@ add_executable(00_hello src/00_hello.f90)
 #add_executable(09_simplesort src/09_simplesort.f90 modules/list_types.f90 modules/list_tools.f90 modules/sorting.f90 )
 #add_executable(10_bublesort src/10_bubblesort.f90 modules/list_types.f90 modules/list_tools.f90 modules/sorting.f90 )
 add_executable(11_insertionsort src/11_insertionsort.f90 modules/list_types.f90 modules/list_tools.f90 modules/sorting.f90)
-add_executable(13_mergesort src/13_mergesort.f90 modules/list_types.f90 modules/list_tools.f90 modules/sorting.f90)
+#add_executable(13_mergesort src/13_mergesort.f90 modules/list_types.f90 modules/list_tools.f90 modules/sorting.f90)
 
 enable_testing()
 
