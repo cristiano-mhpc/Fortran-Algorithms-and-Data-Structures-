@@ -1,7 +1,7 @@
 MODULE sorting
   IMPLICIT NONE
   PRIVATE
-  PUBLIC :: simplesort, quicksort, bubblesort, insertionsort, mergesort
+  PUBLIC :: simplesort, quicksort, bubblesort, insertionsort, mergesort, hybrid
 CONTAINS
 
   ! pathetically bad sorting algorithm:
@@ -158,13 +158,14 @@ CONTAINS
   END SUBROUTINE merging
 
   SUBROUTINE mergesort(dat)
+    !A subroutin that performs merge sort, uses the merging() subroutine
     IMPLICIT NONE 
 
     REAL, DIMENSION(:), INTENT(INOUT)::dat
     REAL, DIMENSION(:), ALLOCATABLE:: aux !auxiliary array
     INTEGER :: width ! number of elements in each subarray
     INTEGER :: num !hold the size of the array 
-    INTEGER :: i!
+    INTEGER :: i
 
     !the size of the input array
     num = SIZE(dat,1)
@@ -189,5 +190,51 @@ CONTAINS
     END DO
 
   END SUBROUTINE mergesort
+
+  SUBROUTINE hybrid(dat)
+    IMPLICIT NONE
+
+    REAL, DIMENSION(:), INTENT(INOUT)::dat
+    REAL, DIMENSION(:), ALLOCATABLE:: aux !auxiliary array
+    INTEGER :: width ! number of elements in each subarray
+    INTEGER :: num !hold the size of the array 
+    INTEGER :: i,j,k,iter,begin,rem
+    REAL :: current
+
+    num = SIZE(dat,1)
+
+    !the number of iterations to do to sort chunks of 32 with insertsort 
+    iter = num/32
+    rem = num - iter*32
+
+    DO k=1,iter
+      begin = (k-1)*32 + 1
+      DO i= begin+1,begin + 31
+        current = dat(i)
+        j = i-1
+        DO  WHILE (j>0 .and. current < dat(j))
+          dat(j+1)=dat(j)
+          j=j-1
+        END DO
+        dat(j+1)=current
+      END DO
+    END DO
+
+    !insert sort on the remaining elements
+    begin = iter*32 + 1
+    DO i=begin+1, begin + rem
+      current = dat(i)
+      j = i-1
+      DO  WHILE (j>0 .and. current < dat(j))
+        dat(j+1)=dat(j)
+        j=j-1
+      END DO
+      dat(j+1)=current
+    END DO
+  
+
+
+  END SUBROUTINE
+
 
 END MODULE sorting
