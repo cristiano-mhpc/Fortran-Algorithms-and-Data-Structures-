@@ -1,7 +1,7 @@
 MODULE sorting
   IMPLICIT NONE
   PRIVATE
-  PUBLIC :: simplesort, quicksort, bubblesort, insertionsort, mergesort, hybrid
+  PUBLIC :: simplesort, quicksort, bubblesort, insertionsort, mergesort, hybridsort
 CONTAINS
 
   ! pathetically bad sorting algorithm:
@@ -193,18 +193,21 @@ CONTAINS
 
   END SUBROUTINE mergesort
 
-  SUBROUTINE hybrid(dat)
+  SUBROUTINE hybridsort(dat)
     IMPLICIT NONE
 
     REAL, DIMENSION(:), INTENT(INOUT)::dat
     REAL, DIMENSION(:), ALLOCATABLE:: aux !auxiliary array
     INTEGER :: chunk ! number of elements in each subarray
     INTEGER :: num !hold the size of the array 
-    INTEGER :: i,j,k,iter,begin,rem
+    INTEGER :: i,k,iter,begin,rem
     REAL :: current
 
     chunk = 32
     num = SIZE(dat,1)
+
+    !allocate the auxiliary 
+    ALLOCATE(aux(num)) 
 
     !the number of iterations to do to sort chunks of 32 with insertsort 
     iter = num/chunk
@@ -233,13 +236,7 @@ CONTAINS
       !double the chunks
       chunk = 2*chunk
     END DO
-
-
-
-  
-
-
-  END SUBROUTINE
+  END SUBROUTINE hybridsort
 
 
 END MODULE sorting
