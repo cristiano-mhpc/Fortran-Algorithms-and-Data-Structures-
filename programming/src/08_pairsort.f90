@@ -2,7 +2,7 @@ PROGRAM sort_key
     USE list_tools
     IMPLICIT NONE
   
-    INTEGER :: size,j
+    INTEGER :: size
   
     !an array of type pair
     TYPE(pair), DIMENSION(:), ALLOCATABLE::my_pairs
@@ -12,20 +12,20 @@ PROGRAM sort_key
     ALLOCATE (my_pairs(size))
   
     !read in the array elements
-    READ(*,*)  my_pairs(:)
-  
+    READ(*,*) my_pairs(:)
 
-    ! Call check if the array read is ascending by value 
-    IF (is_sorted_pair(my_pairs,ascending, by_value)) THEN
-      PRINT *, "The array of pairs is sorted in ascending by value."
+    IF (is_sorted_pair(my_pairs,ascending,by_value)) THEN
+      PRINT *, "The array of pairs is ascending by value."
     ELSE
-      PRINT *, "The array is not ascending by value."
-    END IF
+      PRINT *, "The array of pairs is NOT ascending by value."
+    END IF 
+   
 
-    IF (is_sorted_pair(my_pairs,descending, by_key)) THEN
-        PRINT *, "The array of pairs is sorted in descending by key."
+  
+    IF (is_sorted_pair(my_pairs,descending,by_key)) THEN
+        PRINT *, "The array of pairs is descending by key."
       ELSE
-        PRINT *, "The array is not descending by key."
+        PRINT *, "The array of pairs is NOT descending by key."
     END IF
   
     !Deallocate the numbers
