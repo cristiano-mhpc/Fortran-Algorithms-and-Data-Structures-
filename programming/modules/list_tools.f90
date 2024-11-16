@@ -13,8 +13,6 @@ MODULE list_tools
     MODULE PROCEDURE is_sorted_int, is_sorted_real, is_sorted_pair
   END INTERFACE
 
-  
-
   CONTAINS
   LOGICAL FUNCTION is_sorted_real(arr, flag)
 !   Function to check if the array is sorted
@@ -186,9 +184,5 @@ SUBROUTINE swap(dat,count)
     dat(i2) = tmp
     END DO
   END SUBROUTINE swap
-
-
-
-
 END MODULE
 
