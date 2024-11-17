@@ -26,7 +26,7 @@ MODULE stack_arr
   !the default constructor
   TYPE(stack) FUNCTION stack_default()
 
-    !allocate for 100 integeres by default
+    !allocate for 100 integers by default
     stack_default%stack_size=100
     ALLOCATE(stack_default%a_stack(stack_default%stack_size))
 

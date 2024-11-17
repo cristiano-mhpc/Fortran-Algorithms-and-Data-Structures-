@@ -12,7 +12,6 @@ MODULE llist
     PROCEDURE :: search
     PROCEDURE :: delete_list
     
-
   END TYPE a_llist
 
 
@@ -50,7 +49,8 @@ MODULE llist
     ! If a linked list has node with a data whose key
     ! coincide with payload%key, this function 
     ! will overwrite the existing value of that data
-    ! with payload%value. 
+    ! with payload%value. Relevant when llist is 
+    ! used as a bucket in hashtable.
 
     CLASS(a_llist) :: self
     TYPE(pair), INTENT(IN) :: payload
@@ -75,8 +75,7 @@ MODULE llist
 
   
   TYPE(pair) FUNCTION search(self, i)
-    ! As function that moves the head to the node that matches the key i.
-    ! It then returns the data pair in the node
+    ! It then returns the data pair in the node that matches the key i
 
     CLASS(a_llist) :: self
     INTEGER, INTENT(IN) :: i

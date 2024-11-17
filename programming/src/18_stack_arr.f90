@@ -7,7 +7,7 @@ PROGRAM test_stack_arr
 
   ALLOCATE(my_stack)
 
-  !initializse stack with 100
+  !initialise stack using default constructor
   my_stack = stack()
   PRINT *, "Initialized my_stack."
 
@@ -18,7 +18,7 @@ PROGRAM test_stack_arr
     PRINT*, "Pushed", 10*i, " to the stack."
   END DO
 
-  !instatiate a second stack via copy constructor
+  !instantiate a second stack via copy constructor
   ALLOCATE(copy_stack)
   copy_stack = stack(my_stack)
   PRINT*, "copy_stack is instantiated"
