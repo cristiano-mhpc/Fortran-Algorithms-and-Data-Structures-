@@ -3,7 +3,7 @@ PROGRAM test_stack_arr
   IMPLICIT NONE
   TYPE(stack), POINTER :: my_stack
   TYPE(stack), POINTER :: copy_stack
-  INTEGER :: i, value
+  INTEGER :: i
 
   ALLOCATE(my_stack)
 

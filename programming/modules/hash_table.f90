@@ -65,15 +65,17 @@ MODULE hash_table
 
     END FUNCTION search_item 
     
-    !An overloaded constructor that sets the number of buckets to input integer
+    !An overloaded constructor that sets the number of buckets to 
+    !a power of two closest to the input integer
     !and allocate memory for a_hashtable%bucket_array to that size
     TYPE(a_hashtable) FUNCTION a_hashtable_val(i)
       INTEGER, INTENT(IN)::i
 
-      !set the number of buckets
-      a_hashtable_val%buckets = i
+      !set the number of buckets to the nearest power of two
+      a_hashtable_val%buckets = next_size(i)
+      
       !allocate for that many buckets
-      ALLOCATE(a_hashtable_val%bucket_array(i))
+      ALLOCATE(a_hashtable_val%bucket_array( a_hashtable_val%buckets ))
 
     END FUNCTION a_hashtable_val
 

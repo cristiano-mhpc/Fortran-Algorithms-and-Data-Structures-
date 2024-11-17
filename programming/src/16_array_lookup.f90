@@ -93,6 +93,7 @@ PROGRAM array_lookup
   
   ! deallocate the hash table
   CALL best_hashtable%delete_table()
+  DEALLOCATE(best_hashtable)
 
   DEALLOCATE(dat,idx)
 666 FORMAT (' Performing',I8,1X,A20,1X,'took:',F12.6,' ms')     
