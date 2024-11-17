@@ -21,11 +21,12 @@ add_executable(00_hello src/00_hello.f90)
 #add_executable(14_hybridsort src/14_hybridsort.f90 modules/list_types.f90 modules/list_tools.f90 modules/sorting.f90)
 
 #add_executable(testing src/test.f90 modules/list_types.f90 modules/list_tools.f90 modules/llist.f90)
-add_library(inthash_c src/inthash.c)
-add_executable(16_lookup src/16_array_lookup.f90 modules/list_types.f90 modules/list_tools.f90 modules/llist.f90 modules/hash_table.f90 modules/hashfunc.f90)
-target_link_libraries(16_lookup PRIVATE inthash_c)
+#add_library(inthash_c src/inthash.c)
+#add_executable(16_lookup src/16_array_lookup.f90 modules/list_types.f90 modules/list_tools.f90 modules/llist.f90 modules/hash_table.f90 modules/hashfunc.f90)
+#target_link_libraries(16_lookup PRIVATE inthash_c)
 #add_library(sortmod.9 SHARED modules/list_types.f90 modules/list_tools.f90 modules/sorting.f90 )
 #add_executable(09_simplesort $<TARGET_OBJECTS:sortmod.9> src/09_simplesort.f90)
+add_executable(18_stack src/18_stack.f90 modules/stack_arr.f90)
 
 
 enable_testing()
