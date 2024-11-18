@@ -1,28 +1,30 @@
 MODULE C_BST
 
+  USE list_types
   !A Binary search tree class
   IMPLICIT NONE
 
-  PUBLIC pair, BST
+  PRIVATE tree_node
+  PUBLIC BST
 
-  !declare a derived type pair
-  TYPE pair
-      INTEGER :: key
-      REAL :: value
-    END TYPE pair
-
-  TYPE node
+  TYPE tree_node
     TYPE(pair) :: data
-    TYPE(node), POINTER :: left => NULL()
-    TYPE(node), POINTER :: right => NULL()
-  END TYPE node
+    TYPE(tree_node), POINTER :: left => NULL()
+    TYPE(tree_node), POINTER :: right => NULL()
+  END TYPE tree_node
 
   TYPE BST
-      TYPE(node), POINTER :: root=>NULL()
+      TYPE(tree_node), POINTER :: root=>NULL()
+      !an integer that keeps track of the number of nodes
+      INTEGER :: count = 0
+
     CONTAINS
       PROCEDURE :: add_item
       PROCEDURE :: locate_item
       PROCEDURE :: free_tree
+      PROCEDURE :: size_tree
+      PROCEDURE :: extract_data
+      PROCEDURE :: depth_tree
   END TYPE BST
 
  
@@ -34,10 +36,10 @@ MODULE C_BST
     TYPE(pair) :: payload
 
     !pointer to the new node to be added 
-    TYPE(NODE), POINTER :: new_node=>NULL()
+    TYPE(tree_node), POINTER :: new_node=>NULL()
     !a pointer for traversing the tree
-    TYPE(NODE), POINTER :: node_ptr=>NULL()
-    TYPE(node), POINTER :: parent_ptr => NULL()
+    TYPE(tree_node), POINTER :: node_ptr=>NULL()
+    TYPE(tree_node), POINTER :: parent_ptr => NULL()
 
     ALLOCATE(new_node)
    
@@ -50,6 +52,7 @@ MODULE C_BST
     IF (.NOT. ASSOCIATED(self%root)) THEN
       !tree is empty
       self%root=>new_node
+      self%count = self%count + 1
       RETURN
 
     ELSE
@@ -83,7 +86,7 @@ MODULE C_BST
       ELSE
         parent_ptr%left => new_node
       END IF
-
+      self%count =self%count+1
     END IF
 
   END SUBROUTINE add_item
@@ -94,10 +97,10 @@ MODULE C_BST
     !of the data in the node corresponding to key
     CLASS(BST), INTENT(IN) :: self
     INTEGER, INTENT(IN) :: key
-    REAL :: the_value
+    TYPE(pair) :: the_value
 
     !a node pointer for walking through the tree
-    TYPE(node), POINTER :: node_ptr => NULL()
+    TYPE(tree_node), POINTER :: node_ptr => NULL()
 
     !associate node_ptr to the root
     node_ptr => self%root
@@ -112,20 +115,21 @@ MODULE C_BST
   !a function that returns the value field 
   !of the data in the node corresponding to key
 
-  TYPE(node), POINTER, INTENT(IN):: a_root
+  TYPE(tree_node), POINTER, INTENT(IN):: a_root
   INTEGER, INTENT(IN) :: key
-  REAL :: the_value
+  TYPE(pair) :: the_value
 
   !default if not found
-  the_value = -1.0
+  the_value%value = -1.0
+  the_value%key = -1
    
   !BASE case: the key is not found
   IF (.NOT. ASSOCIATED(a_root)) RETURN
     
-  !BASE case: key matches that of the root
-  IF (ASSOCIATED(a_root)) THEN
-    IF(a_root%data%key .EQ. key) THEN
-      the_value = a_root%data%value
+    !BASE case: key matches that of the root
+    IF (ASSOCIATED(a_root)) THEN
+      IF(a_root%data%key .EQ. key) THEN
+      the_value = a_root%data
       RETURN
     END IF
 
@@ -139,7 +143,93 @@ MODULE C_BST
 
   END IF
 
-END FUNCTION locator
+  END FUNCTION locator
+
+  SUBROUTINE free_tree(self)
+    !a procedure to free all the memory allocated by tree
+    CLASS(BST), INTENT(INOUT) :: self 
+
+    !call the recursive deallocation function
+    CALL release(self%root)
+
+    !set the root to null after deallocation 
+    self%root => NULL()
+  END SUBROUTINE free_tree
+
+
+  RECURSIVE SUBROUTINE release(a_node)
+  
+    TYPE(tree_node), POINTER :: a_node 
+
+    !check if the node is null 
+    IF(.NOT. ASSOCIATED(a_node)) RETURN
+
+    !Free the left subtree
+    CALL release(a_node%left)
+
+    !Free the right subtree
+    CALL release(a_node%right)
+
+    !Deallocate a_node
+    DEALLOCATE(a_node)
+
+  END SUBROUTINE release
+
+
+  INTEGER FUNCTION size_tree(self)
+    !A function that returns the number of nodes 
+    !in the tree 
+    CLASS(BST), INTENT(IN) :: self 
+
+    size_tree = self%count
+
+  END FUNCTION size_tree
+
+
+  SUBROUTINE extract_data(self, arr)
+    CLASS(BST), INTENT(IN) :: self
+    !the array to contain the data
+    TYPE(pair), INTENT(INOUT) :: arr(:)
+    INTEGER::index=1
+    !call the recursive extraction function
+    CALL extractor(self%root, arr, index)
+
+    !sort the array by_value
+
+  END SUBROUTINE extract_data
+
+  RECURSIVE SUBROUTINE extractor(a_node, arr, i)
+    TYPE(tree_node), POINTER :: a_node 
+    TYPE(pair), INTENT(INOUT) :: arr(:)
+    INTEGER, INTENT(INOUT) :: i
+
+    !check if the node is null 
+    IF(.NOT. ASSOCIATED(a_node)) RETURN
+    
+    !Extract data from the left subtree
+    CALL extractor(a_node%left, arr, i)
+
+    !Print the data
+    !PRINT *, a_node%data
+
+    !store to array 
+    arr(i) = a_node%data
+    i = i + 1
+
+    !Extract data from the right subtree
+    CALL extractor(a_node%right, arr, i)
+
+  END SUBROUTINE extractor
+
+  INTEGER FUNCTION depth_tree(self)
+  !A function that returns the depth of the tree
+  CLASS(BST), INTENT(IN) :: self 
+
+  
+
+  END FUNCTION depth_tree
+
+
 
 
 END MODULE C_BST
