@@ -29,7 +29,9 @@ add_executable(00_hello src/00_hello.f90)
 #add_library(sortmod.9 SHARED modules/list_types.f90 modules/list_tools.f90 modules/sorting.f90 )
 #add_executable(09_simplesort $<TARGET_OBJECTS:sortmod.9> src/09_simplesort.f90)
 #add_executable(18_stack_arr src/18_stack_arr.f90 modules/stack_arr.f90)
-add_executable(19_stack_llist src/19_stack_llist.f90 modules/stack_llist.f90)
+#add_executable(19_stack_llist src/19_stack_llist.f90 modules/stack_llist.f90)
+
+add_executable(test_bst src/test_bst.f90 modules/BST.f90)
 
 enable_testing()
 
