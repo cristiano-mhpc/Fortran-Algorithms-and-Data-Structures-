@@ -28,7 +28,11 @@ MODULE C_BST
       PROCEDURE :: rebalance_tree
   END TYPE BST
 
+
   CONTAINS
+
+
+  
 
   SUBROUTINE add_item(self, payload)
     !add a node to the tree
@@ -286,7 +290,7 @@ MODULE C_BST
     !extract the data
     CALL self%extract_data(sorted_array)
     
-    !discard the old tree. Deallocate
+    !discard the old tree.Deallocate
     CALL self%free_tree()
     
     !Rebuild the tree
@@ -302,7 +306,7 @@ MODULE C_BST
     !the array to contain the sorted tree nodes
     TYPE(pair), DIMENSION(:), INTENT(IN) :: array
 
-    !the indeces of the first and last element of the current array
+    !the indices of the first and last element of the current array
     INTEGER, INTENT(IN) :: start, end
 
     !the index of the mid element 
@@ -325,6 +329,5 @@ MODULE C_BST
     CALL build_balanced_tree(current_node%right, array, mid + 1, end)
 
 END SUBROUTINE build_balanced_tree
-
 
 END MODULE C_BST
