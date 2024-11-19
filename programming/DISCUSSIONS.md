@@ -1,6 +1,6 @@
 **Presentation of Results and Discussions**
 
-Prepared by:  ___TICA, Christian___
+Prepared by:  __TICA, Christian__
 
 ##### 1. Sorting Algorithms
 
