@@ -150,10 +150,35 @@ set_tests_properties(test_13_e
                 PROPERTIES PASS_REGULAR_EXPRESSION "The data is sorted")
 
 #unit test for hybridsort 
-add_test(NAME test_14
-               COMMAND sh -c "exec $<TARGET_FILE:14_hybridsort> < ${PROJECT_SOURCE_DIR}/data/d2_2.dat")
-set_tests_properties(test_14
+add_test(NAME test_14a
+               COMMAND sh -c "exec $<TARGET_FILE:14_hybridsort> < ${PROJECT_SOURCE_DIR}/data/d2_1.dat")
+set_tests_properties(test_14a
                 PROPERTIES PASS_REGULAR_EXPRESSION "The data is sorted")
+
+add_test(NAME test_14b
+               COMMAND sh -c "exec $<TARGET_FILE:14_hybridsort> < ${PROJECT_SOURCE_DIR}/data/d2_2.dat")
+set_tests_properties(test_14b
+                PROPERTIES PASS_REGULAR_EXPRESSION "The data is sorted")
+
+add_test(NAME test_14c
+               COMMAND sh -c "exec $<TARGET_FILE:14_hybridsort> < ${PROJECT_SOURCE_DIR}/data/d2_3.dat")
+set_tests_properties(test_14c
+                PROPERTIES PASS_REGULAR_EXPRESSION "The data is sorted")
+
+add_test(NAME test_14d
+                COMMAND sh -c "exec $<TARGET_FILE:14_hybridsort> < ${PROJECT_SOURCE_DIR}/data/d2_4.dat")
+ set_tests_properties(test_14d
+                 PROPERTIES PASS_REGULAR_EXPRESSION "The data is sorted")                
+
+add_test(NAME test_14e
+                 COMMAND sh -c "exec $<TARGET_FILE:14_hybridsort> < ${PROJECT_SOURCE_DIR}/data/d2_5.dat")
+set_tests_properties(test_14e
+                  PROPERTIES PASS_REGULAR_EXPRESSION "The data is sorted")   
+
+add_test(NAME test_14f
+                  COMMAND sh -c "exec $<TARGET_FILE:14_hybridsort> < ${PROJECT_SOURCE_DIR}/data/d2_6.dat")
+ set_tests_properties(test_14f
+                   PROPERTIES PASS_REGULAR_EXPRESSION "The data is sorted")   
 
 #unit test if all data structures give consistent checksums on d3_1.dat
 add_test(NAME test_16
