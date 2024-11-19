@@ -10,7 +10,8 @@ PROGRAM array_lookup
   TYPE(a_hashtable),POINTER :: best_hashtable
   TYPE(BST),POINTER :: best_tree
 
-  INTEGER :: num, i, j, k
+  INTEGER :: num, i, j, k, n_depth, n_single_leaf
+
   REAL :: chk, rv, time1, time2, chk1, chk2, chk3, chk4, chk5
   INTEGER, ALLOCATABLE, DIMENSION(:) :: idx
   TYPE(pair),ALLOCATABLE,DIMENSION(:) :: dat
@@ -114,6 +115,14 @@ PROGRAM array_lookup
  
   chk4 = chk
 
+  n_single_leaf = n_single_leaf_nodes(best_tree%root)
+  
+  PRINT *, "Before rebalancing, the number of nodes with single leaf is : ", n_single_leaf
+
+  n_depth = depth_tree(best_tree%root)
+
+  PRINT *, "The depth of the tree is ", n_depth
+
   IF (chk3 /= chk4 ) STOP
 
   CALL best_tree%rebalance_tree()
@@ -134,6 +143,18 @@ PROGRAM array_lookup
   chk5 = chk
 
   IF (chk4 /= chk5 ) STOP
+
+
+  !print the number of depth and nodes 
+  !with a single leaf 
+  n_single_leaf = n_single_leaf_nodes(best_tree%root)
+  
+  PRINT *, "After rebalancing, the number of nodes with single leaf is : ", n_single_leaf
+
+  n_depth = depth_tree(best_tree%root)
+
+  PRINT *, "The depth of the tree is ", n_depth
+
 
   !XXX free all allocated data
   !deallocate the linked list
