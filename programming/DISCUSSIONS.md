@@ -127,13 +127,13 @@ for various data structures </figcaption>
 
 * The lookup performance of BST is reflective of the the structure of the tree. Two indicators of the performant lookup functionality are the number of nodes with a single leaf and the depth of the tree. Both figures measure how well data is evenly distributed along the structure. The following plots show how the rebalancing dramatically alters the structure of the tree and consequently improves performance of the lookup functionality. 
   
-  ![singleaf](/home/christian/Desktop/MHPC_LECTURES/10_weeks*/P1.6_fortran_24/programming/singleleaf.png) 
+  ![singleaf](singleleaf.png) 
 
 <figcaption> Figure 4. Number of nodes with a single leaf for BST before and after rebalancing for different data </figcaption>
 
 
 
-![depth](/home/christian/Desktop/MHPC_LECTURES/10_weeks*/P1.6_fortran_24/programming/depths.png)
+![depth](depths.png)
 
 
 
