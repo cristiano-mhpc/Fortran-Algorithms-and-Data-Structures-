@@ -74,7 +74,7 @@ More insight can be gained by comparing the Perf statistics between implementati
 
 * bubble sort:  1,011,968,114,687 cycles
 
-* Comparison : Bubble sort takes vastly more cpu cycles than mergesort(2.7E9 time more) which reflects its $O(n^2)$ scaling as compared to that of the $O(n\log(n))$ for the  merge sort.
+* Comparison : Bubble sort takes vastly more cpu cycles than mergesort(2.7E9 times more) which reflects its $O(n^2)$ scaling as compared to that of the $O(n\log(n))$ for the  merge sort.
 
 #### 2. Instructions
 
@@ -106,9 +106,7 @@ More insight can be gained by comparing the Perf statistics between implementati
 
 * bubblesort: **Total**: 849,377,181 cache references,  27,414,598 cache misses
 
-* Comparison: Both implementations have significant number of cache misses
-  
-  although the bubble sort implementation vastly exceeds that of the mergesort. Bubble sort is not cache friendly since for larger sizes, the array will not fit in the CPU's L1 and L2 so that data might be frequently evicted which leads to cache misses. By construction, merge sort processes elements in a more predictable, sequential order which leads to more cache hits.
+* Comparison: Both implementations have significant number of cache misses although the bubble sort implementation vastly exceeds that of the mergesort. Bubble sort is not cache friendly since for larger sizes, the array will not fit in the CPU's L1 and L2 so that data might be frequently evicted which leads to cache misses. By construction, merge sort processes elements in a more predictable, sequential order which leads to more cache hits.
 
 ### 2.  Lookup performance of data structures
 
