@@ -11,7 +11,7 @@ PROGRAM array_lookup
   TYPE(BST),POINTER :: best_tree
 
   INTEGER :: num, i, j, k
-  REAL :: chk, rv, time1, time2
+  REAL :: chk, rv, time1, time2, chk1, chk2, chk3, chk4, chk5
   INTEGER, ALLOCATABLE, DIMENSION(:) :: idx
   TYPE(pair),ALLOCATABLE,DIMENSION(:) :: dat
   TYPE(pair) :: p
@@ -63,6 +63,8 @@ PROGRAM array_lookup
   WRITE(*,FMT=666) nlook, 'array value lookups', (time2-time1)
   WRITE(*,*) 'Checksum:', chk
 
+  chk1 = chk
+
   chk = 0
   CALL CPU_TIME(time1)
   DO k=1,1000
@@ -76,6 +78,9 @@ PROGRAM array_lookup
   WRITE(*,FMT=666) nlook, 'llist lookups', (time2-time1)
   WRITE(*,*) 'Checksum:', chk
 
+  chk2 = chk
+
+  IF (chk1 /= chk2 ) STOP
 
   chk = 0
   CALL CPU_TIME(time1)
@@ -90,6 +95,9 @@ PROGRAM array_lookup
   WRITE(*,FMT=666) nlook, 'hashtable lookups', (time2-time1)
   WRITE(*,*) 'Checksum:', chk
 
+  chk3 = chk
+
+  IF (chk2 /= chk3 ) STOP
 
   chk = 0
   CALL CPU_TIME(time1)
@@ -103,7 +111,29 @@ PROGRAM array_lookup
   CALL CPU_TIME(time2)
   WRITE(*,FMT=666) nlook, 'BST lookups', (time2-time1)
   WRITE(*,*) 'Checksum:', chk
+ 
+  chk4 = chk
 
+  IF (chk3 /= chk4 ) STOP
+
+  CALL best_tree%rebalance_tree()
+
+  chk = 0
+  CALL CPU_TIME(time1)
+  DO k=1,1000
+      DO i=1,nlook
+          ! XXX do ltree lookups here
+          p = best_tree%locate_item(idx(i))
+          chk = chk + p%key
+      END DO
+  END DO
+  CALL CPU_TIME(time2)
+  WRITE(*,FMT=666) nlook, 'BST lookups', (time2-time1)
+  WRITE(*,*) 'Checksum:', chk
+ 
+  chk5 = chk
+
+  IF (chk4 /= chk5 ) STOP
 
   !XXX free all allocated data
   !deallocate the linked list
@@ -119,5 +149,7 @@ PROGRAM array_lookup
   DEALLOCATE(best_tree)
 
   DEALLOCATE(dat,idx)
-666 FORMAT (' Performing',I8,1X,A20,1X,'took:',F12.6,' ms')     
+666 FORMAT (' Performing',I8,1X,A20,1X,'took:',F12.6,' ms')    
+
+ PRINT *, "All Checksums match!"
 END PROGRAM array_lookup

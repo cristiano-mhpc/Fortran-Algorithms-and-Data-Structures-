@@ -7,7 +7,6 @@ PROGRAM readfloat
     INTEGER :: size
     REAL, DIMENSION(:), ALLOCATABLE::numbers
   
-      
     !read-in the size of the array and allocate 
     READ(*,*) size
     ALLOCATE (numbers(size))

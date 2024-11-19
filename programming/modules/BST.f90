@@ -1,7 +1,8 @@
 MODULE C_BST
+  !A Binary search tree class
 
   USE list_types
-  !A Binary search tree class
+  
   IMPLICIT NONE
 
   PRIVATE tree_node
@@ -24,10 +25,9 @@ MODULE C_BST
       PROCEDURE :: free_tree
       PROCEDURE :: size_tree
       PROCEDURE :: extract_data
-      PROCEDURE :: depth_tree
+      PROCEDURE :: rebalance_tree
   END TYPE BST
 
- 
   CONTAINS
 
   SUBROUTINE add_item(self, payload)
@@ -63,6 +63,7 @@ MODULE C_BST
 
       !traverse the tree to find the right place
       DO WHILE (ASSOCIATED(node_ptr))
+
         !parent_ptr to track the last node visited 
         parent_ptr => node_ptr
         IF (payload%key > node_ptr%data%key) THEN
@@ -112,9 +113,7 @@ MODULE C_BST
 
 
   RECURSIVE FUNCTION locator(a_root, key) RESULT(the_value)
-  !a function that returns the value field 
-  !of the data in the node corresponding to key
-
+  !A support function to locate_item() member procedure
   TYPE(tree_node), POINTER, INTENT(IN):: a_root
   INTEGER, INTENT(IN) :: key
   TYPE(pair) :: the_value
@@ -140,9 +139,7 @@ MODULE C_BST
     !search the right
     the_value = locator(a_root%right, key)
     END IF
-
   END IF
-
   END FUNCTION locator
 
   SUBROUTINE free_tree(self)
@@ -199,6 +196,8 @@ MODULE C_BST
   END SUBROUTINE extract_data
 
   RECURSIVE SUBROUTINE extractor(a_node, arr, i)
+    !A support function to extract_data() member procedure
+
     TYPE(tree_node), POINTER :: a_node 
     TYPE(pair), INTENT(INOUT) :: arr(:)
     INTEGER, INTENT(INOUT) :: i
@@ -221,15 +220,111 @@ MODULE C_BST
 
   END SUBROUTINE extractor
 
-  INTEGER FUNCTION depth_tree(self)
-  !A function that returns the depth of the tree
-  CLASS(BST), INTENT(IN) :: self 
-
+  RECURSIVE FUNCTION depth_tree(current_node) RESULT(depth)
+    !A recursive function that returns the depth of the tree.
+    !The depth of a tree is the number of  edges on the longest 
+    !path from the root node to a leaf node. For a single-node
+    !tree,  the depth is 0. 
   
+    !a tree_node pointer for traversing the tree
+    TYPE(tree_node), POINTER :: current_node
+    !counter
+    INTEGER :: depth
 
+    !Base case:
+    IF (.NOT. ASSOCIATED(current_node)) THEN
+      depth = 0 
+    ELSE
+      !make a recursive call
+      depth = 1 + MAX(depth_tree(current_node%right), depth_tree(current_node%left)) 
+
+    END IF
   END FUNCTION depth_tree
 
+  RECURSIVE FUNCTION n_single_leaf_nodes(current_node) RESULT(count)
+    !a tree_node pointer for traversing the tree
+    TYPE(tree_node), POINTER :: current_node
+    !counter
+    INTEGER :: count
 
+    ! Base case: If the node is NULL, return 0
+    IF (.NOT. ASSOCIATED(current_node)) THEN
+        count = 0
+        RETURN
+    END IF
+
+    ! Initialize count to 0
+    count = 0
+
+    ! Check if the current node has only one child
+    IF (ASSOCIATED(current_node%left) .NEQV. ASSOCIATED(current_node%right)) THEN
+        count = 1
+    END IF
+
+    ! Recursively count in left and right subtrees
+    count = count + n_single_leaf_nodes(current_node%left)
+    count = count + n_single_leaf_nodes(current_node%right)
+
+  END FUNCTION n_single_leaf_nodes
+
+  SUBROUTINE rebalance_tree(self)
+
+    CLASS(BST), INTENT(INOUT) :: self
+
+    !to store the size of the tree
+    INTEGER :: n_nodes 
+
+    !to store the sorted tree nodes
+    TYPE(pair), ALLOCATABLE :: sorted_array(:)
+
+    !get size of the tree and extract the data in order
+    n_nodes = self%size_tree()
+
+    !allocate the array that will contain the data of the tree nodes
+    ALLOCATE(sorted_array(n_nodes))
+
+    !extract the data
+    CALL self%extract_data(sorted_array)
+    
+    !discard the old tree. Deallocate
+    CALL self%free_tree()
+    
+    !Rebuild the tree
+    CALL build_balanced_tree(self%root, sorted_array, 1, n_nodes)
+
+    !deallocate the sorted array
+    DEALLOCATE(sorted_array)
+
+  END SUBROUTINE rebalance_tree
+
+  RECURSIVE SUBROUTINE build_balanced_tree(current_node, array, start, end)
+    TYPE(tree_node), POINTER :: current_node
+    !the array to contain the sorted tree nodes
+    TYPE(pair), DIMENSION(:), INTENT(IN) :: array
+
+    !the indeces of the first and last element of the current array
+    INTEGER, INTENT(IN) :: start, end
+
+    !the index of the mid element 
+    INTEGER :: mid
+
+    !stopping condition
+    IF (start > end) THEN
+      current_node => NULL()
+      RETURN
+    END IF
+
+    mid = (start + end) / 2
+    !allocate the node
+    ALLOCATE(current_node)
+    !select the mid element of the array as root
+    current_node%data = array(mid)
+    !fill the left subtree recursively
+    CALL build_balanced_tree(current_node%left, array, start, mid - 1)
+    !fill the right subtree recursively
+    CALL build_balanced_tree(current_node%right, array, mid + 1, end)
+
+END SUBROUTINE build_balanced_tree
 
 
 END MODULE C_BST

@@ -8,7 +8,7 @@ MODULE hash_table
       !the array of buckets
       TYPE(a_llist), DIMENSION(:), ALLOCATABLE :: bucket_array
 
-      !the number of buckets 
+      !the number of buckets !nbuckets
       INTEGER :: buckets
 
       CONTAINS

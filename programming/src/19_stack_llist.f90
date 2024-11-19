@@ -34,7 +34,6 @@ PROGRAM test
     PRINT *, "The length of the my_stack: ", my_stack%length()
     PRINT *, "The length of the copy_stack: ", copy_stack%length()
 
-
     !add elements to both stack
     PRINT *, "Adding more elements to my_stack."
     DO i=6,10

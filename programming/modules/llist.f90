@@ -30,7 +30,6 @@ MODULE llist
     new_node%next=>NULL()
     new_node%data=payload
 
-
     !check if the head is associated
     IF (.NOT. ASSOCIATED(self%head)) THEN
         !list is empty 
@@ -83,7 +82,7 @@ MODULE llist
     TYPE(node), POINTER :: temp_ptr=>NULL()
 
     null_pair%value=0.0
-    null_pair%key=0
+    null_pair%key=-1
     search=null_pair
 
     temp_ptr => self%head

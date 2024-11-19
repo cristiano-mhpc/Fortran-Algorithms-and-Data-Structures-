@@ -1,4 +1,8 @@
 PROGRAM test
+  !a driver code for testing the various functionalities 
+  !of the linked list class. must be run executable with 
+  !valgrind to check for memory leaks. 
+  
   USE llist
 
   IMPLICIT NONE
@@ -26,23 +30,6 @@ PROGRAM test
   CALL my_llist%push_front(first)
   CALL my_llist%push_front(second)
 
-  !print the values in the data
-  !ALLOCATE(a_node)
-  !a_node => my_llist%head
-  !PRINT*, my_llist%head%data%value
-  !my_llist%head => my_llist%head%next
-  !PRINT*, my_llist%head%data%value
-  !my_llist%head => my_llist%head%next
-  !PRINT*, my_llist%head%data%value
-
-  !DO WHILE (ASSOCIATED(a_node))
-    !PRINT*, my_llist%head%data%value
-    !PRINT*, a_node%data%value
-    !my_llist%head => my_llist%head%next
-    !a_node=>a_node%next
-  !END DO
-
-  !find = my_llist%search(12)
   PRINT *, 'Before overwrite'
 
   PRINT *,my_llist%search(11)
