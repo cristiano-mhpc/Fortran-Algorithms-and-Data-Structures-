@@ -2,15 +2,13 @@
 
 Prepared by:  ___TICA, Christian___
 
-
-
 ##### 1. Sorting Algorithms
 
-![Performance comparison of different sorting algorithms ](/home/christian/Desktop/MHPC_LECTURES/10_weeks*/P1.6_fortran_24/sorting_timing/200k/sorting_times.png)
+![2OK](/home/christian/Desktop/MHPC_LECTURES/10_weeks*/P1.6_fortran_24/programming/sorting_times_20k.png)
 
 <figcaption>Fig 1. Performance comparison of various sorting algorithms for sorting an array of 200k real elements.</figcaption>
 
-![](/home/christian/Desktop/MHPC_LECTURES/10_weeks*/P1.6_fortran_24/sorting_timing/2k/sorting_times.png)
+![](/home/christian/Desktop/MHPC_LECTURES/10_weeks*/P1.6_fortran_24/sorting_timing/2k/sorting_times_2k.png)
 
 Fig 2. Performance comparison of various sorting algorithms for sorting an array of 2k real elements.
 
@@ -47,9 +45,6 @@ More insight can be gained by comparing the Perf statistics between implementati
 
        0.043183000 seconds user
        0.003701000 seconds sys
-
-
-
 ```
 
     # started on Tue Nov 19 08:30:45 2024
@@ -72,11 +67,6 @@ More insight can be gained by comparing the Perf statistics between implementati
     
          121.559264000 seconds user
            0.001039000 seconds sys
-    
-    
-    
-
-
 
 ##### 1. CPU Cycles
 
@@ -109,8 +99,6 @@ More insight can be gained by comparing the Perf statistics between implementati
 * bubblesort: 9,782,490 branch misses
 
 * Comparison:  The difference in the branch misses for the bubble sort results from the large number of comparisons which are not very predictable leading to increased number of branch mispredictions. This causes instruction pipelines to  flush which impose severe performance penalty. 
-  
-  
 
 #### 5. Cache references and cache misses
 
@@ -121,12 +109,10 @@ More insight can be gained by comparing the Perf statistics between implementati
 * Comparison: Both implementations have significant number of cache misses
   
   although the bubble sort implementation vastly exceeds that of the mergesort. Bubble sort is not cache friendly since for larger sizes, the array will not fit in the CPU's L1 and L2 so that data might be frequently evicted which leads to cache misses. By construction, merge sort processes elements in a more predictable, sequential order which leads to more cache hits.
-  
-  
 
 ### 2.  Lookup performance of data structures
 
-![lookup](/home/christian/Desktop/MHPC_LECTURES/10_weeks*/P1.6_fortran_24/lookup_timing/data3_1/lookuptimes.png)
+![lookup](/home/christian/Desktop/MHPC_LECTURES/10_weeks*/P1.6_fortran_24/programming/lookuptimes.png)
 
 <figcaption>Figure 3. The performance of lookup functionalities
 for various data structures </figcaption>
