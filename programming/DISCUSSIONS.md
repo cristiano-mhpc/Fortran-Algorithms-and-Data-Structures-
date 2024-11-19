@@ -4,11 +4,11 @@ Prepared by:  ___TICA, Christian___
 
 ##### 1. Sorting Algorithms
 
-![2OK](/home/christian/Desktop/MHPC_LECTURES/10_weeks*/P1.6_fortran_24/programming/sorting_times_20k.png)
+![2OK](sorting_times_20k.png)
 
 <figcaption>Fig 1. Performance comparison of various sorting algorithms for sorting an array of 200k real elements.</figcaption>
 
-![](/home/christian/Desktop/MHPC_LECTURES/10_weeks*/P1.6_fortran_24/sorting_timing/2k/sorting_times_2k.png)
+![2k](sorting_times_2k.png)
 
 Fig 2. Performance comparison of various sorting algorithms for sorting an array of 2k real elements.
 
@@ -112,7 +112,7 @@ More insight can be gained by comparing the Perf statistics between implementati
 
 ### 2.  Lookup performance of data structures
 
-![lookup](/home/christian/Desktop/MHPC_LECTURES/10_weeks*/P1.6_fortran_24/programming/lookuptimes.png)
+![lookup](lookuptimes.png)
 
 <figcaption>Figure 3. The performance of lookup functionalities
 for various data structures </figcaption>
