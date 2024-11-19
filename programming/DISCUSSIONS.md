@@ -121,4 +121,4 @@ for various data structures </figcaption>
 
 * The look up functionality for BST performs well when the data input is unsorted( d3_5.dat and d3_6.dat) \. Otherwise, the BST degenerates to a linked list and becomes the least performant.  
 
-* The rebalancing procedere in the **rebalanced BST**  solves this problem. The procedures makes the data in this case is more evenly distributed thereby reducing the lookup time (shown in orange.)
+* The rebalancing procedure in the **rebalanced BST**  solves this problem. The procedures makes the data in this case is more evenly distributed thereby reducing the lookup time (shown in orange.)
