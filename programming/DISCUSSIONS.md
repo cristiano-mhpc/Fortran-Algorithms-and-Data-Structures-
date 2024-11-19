@@ -117,7 +117,7 @@ for various data structures </figcaption>
 
 #### General Observations:
 
-* The order from the  **most performant**  to the **least performant** data structure in terms of lookup time when the input data is **UNSORTED** ( i.e. for d3_5.dat and d3_6.dat): Hash table, BST, array and linked list. 
+* The order from the  **most performant**  to the **least performant** data structure in terms of lookup time when the input data is **UNSORTED** ( i.e. for d3_5.dat and d3_6.dat): Hash table, rebalanced BST, BST, array and linked list. 
 
 * The the look up functionality for BST performs well when the data input is unsorted( d3_5.dat and d3_6.dat) \. Otherwise, the BST degenerates to a linked list and becomes the least performant.  
 
