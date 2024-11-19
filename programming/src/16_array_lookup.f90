@@ -128,7 +128,7 @@ PROGRAM array_lookup
       END DO
   END DO
   CALL CPU_TIME(time2)
-  WRITE(*,FMT=666) nlook, 'BST lookups', (time2-time1)
+  WRITE(*,FMT=666) nlook, 'BST rebalanced lookups', (time2-time1)
   WRITE(*,*) 'Checksum:', chk
  
   chk5 = chk

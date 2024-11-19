@@ -8,7 +8,7 @@ PROGRAM test_bst
   IMPLICIT NONE
 
   TYPE(BST), POINTER :: my_bst
-  TYPE(pair) :: first, second, third, fourth, fifth
+  TYPE(pair) :: first, second, third, fourth, fifth,sixth
   TYPE(pair) :: test_value
   INTEGER :: test_key, n_single_leaf, n_depth
 
@@ -34,6 +34,9 @@ PROGRAM test_bst
   fifth%value = 101.1
   fifth%key = 75
 
+  sixth%value = 1034.1
+  sixth%key = 7190
+
   ALLOCATE(my_bst)
 
   CALL my_bst%add_item(first)
@@ -44,9 +47,12 @@ PROGRAM test_bst
   PRINT*, "The root now contains the payload: ", my_bst%root%data
   CALL my_bst%add_item(fifth)
 
+  CALL my_bst%add_item(sixth)
+
   PRINT *, "The number of nodes in the tree at this point is : ", my_bst%count
   
   ALLOCATE(arr(my_bst%count))
+
 
   !PRINT *, "The elements are "
 

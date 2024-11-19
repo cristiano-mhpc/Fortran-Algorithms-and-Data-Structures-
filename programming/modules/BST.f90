@@ -32,7 +32,6 @@ MODULE C_BST
   CONTAINS
 
 
-  
 
   SUBROUTINE add_item(self, payload)
     !add a node to the tree
@@ -191,11 +190,12 @@ MODULE C_BST
     CLASS(BST), INTENT(IN) :: self
     !the array to contain the data
     TYPE(pair), INTENT(INOUT) :: arr(:)
-    INTEGER::index=1
+    INTEGER::index
+
+    index = 1
     !call the recursive extraction function
     CALL extractor(self%root, arr, index)
 
-    !sort the array by_value
 
   END SUBROUTINE extract_data
 
@@ -205,6 +205,9 @@ MODULE C_BST
     TYPE(tree_node), POINTER :: a_node 
     TYPE(pair), INTENT(INOUT) :: arr(:)
     INTEGER, INTENT(INOUT) :: i
+    INTEGER :: sizearr
+
+    sizearr = SIZE(arr)
 
     !check if the node is null 
     IF(.NOT. ASSOCIATED(a_node)) RETURN
@@ -216,9 +219,13 @@ MODULE C_BST
     !PRINT *, a_node%data
 
     !store to array 
+    !if (i<=sizearr) then
     arr(i) = a_node%data
+    !end if
+   
     i = i + 1
-
+    
+    
     !Extract data from the right subtree
     CALL extractor(a_node%right, arr, i)
 
@@ -292,6 +299,8 @@ MODULE C_BST
     
     !discard the old tree.Deallocate
     CALL self%free_tree()
+
+    self%root => NULL()
     
     !Rebuild the tree
     CALL build_balanced_tree(self%root, sorted_array, 1, n_nodes)
@@ -312,8 +321,8 @@ MODULE C_BST
     !the index of the mid element 
     INTEGER :: mid
 
-    !stopping condition
-    IF (start > end) THEN
+    !stopping condition: no more elements
+    IF (start .GT. end) THEN
       current_node => NULL()
       RETURN
     END IF
