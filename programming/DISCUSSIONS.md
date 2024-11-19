@@ -74,7 +74,7 @@ More insight can be gained by comparing the Perf statistics between implementati
 
 * bubble sort:  1,011,968,114,687 cycles
 
-* Comparison : Bubble sort takes vastly more cpu cycles than mergesort(2.7E9) which reflects its $O(n^2)$ scaling as compared to that of the $O(n\log(n))$ for the  merge sort.
+* Comparison : Bubble sort takes vastly more cpu cycles than mergesort(2.7E9 time more) which reflects its $O(n^2)$ scaling as compared to that of the $O(n\log(n))$ for the  merge sort.
 
 #### 2. Instructions
 
