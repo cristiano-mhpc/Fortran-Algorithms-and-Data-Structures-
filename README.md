@@ -12,20 +12,20 @@ code without installing a Fortran compiler locally. For people with
 experience in Python, there also is a side-by-side comparison of Fortran
 with Python + NumPy (which is mostly implemented in Fortran, BTW).
 
-###Session 1: Modern Fortran Review (Part 1)
+### Session 1: Modern Fortran Review (Part 1)
 - Program structure, Variable declarations, intrinsic data types
 - Dynamic Memory Management
 - Simple Fortran I/O
 - Subroutines, Functions, Interfaces, Optional Arguments
 - Modules, Selective import, Visibility, Overloading
 
-###Session 2: , Modern Fortran Review (Part 2), Introduction to (modern) CMake
+### Session 2: , Modern Fortran Review (Part 2), Introduction to (modern) CMake
 - Derived Types
 - Interfacing C and Fortran
 - Object Oriented Programming in Fortran, Pointers
 - Set up a build system with CMake
 
-###Session 3: Big O Notation, Sorting
+### Session 3: Big O Notation, Sorting
 - Big O notation for computational complexity and memory use
 - Bubble Sort
 - Insertion Sort
@@ -33,7 +33,7 @@ with Python + NumPy (which is mostly implemented in Fortran, BTW).
 - Quick Sort
 - Hybrid Sort
 
-###Session 4: Data Structures
+### Session 4: Data Structures
 - Arrays, Vectors
 - Single and double linked Lists
 - Stack, Queue, Map, Set
@@ -41,7 +41,7 @@ with Python + NumPy (which is mostly implemented in Fortran, BTW).
 - Binary Search Tree
 - Rebalancing
 
-###Session 5: Complete Assignments
+### Session 5: Complete Assignments
 - Q & A on topics of the class
 
 Deadline for submitting final versions of the programs *and* reports:
