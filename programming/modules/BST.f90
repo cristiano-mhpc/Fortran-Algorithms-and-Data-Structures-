@@ -34,6 +34,10 @@ MODULE C_BST
 
 
   SUBROUTINE add_item(self, payload)
+    !A subroutine to add a tree_node to the tree.
+    !The general rule to remember is that: If the 
+    !key is equal to the node overwrite the value.
+    !If less, go to left, if greater, go to right.
     !add a node to the tree
     CLASS(BST) :: self
     TYPE(pair) :: payload
@@ -225,7 +229,6 @@ MODULE C_BST
    
     i = i + 1
     
-    
     !Extract data from the right subtree
     CALL extractor(a_node%right, arr, i)
 
@@ -235,7 +238,7 @@ MODULE C_BST
     !A recursive function that returns the depth of the tree.
     !The depth of a tree is the number of  edges on the longest 
     !path from the root node to a leaf node. For a single-node
-    !tree,  the depth is 0. 
+    !tree,the depth is 0. 
   
     !a tree_node pointer for traversing the tree
     TYPE(tree_node), POINTER :: current_node
@@ -279,6 +282,12 @@ MODULE C_BST
   END FUNCTION n_single_leaf_nodes
 
   SUBROUTINE rebalance_tree(self)
+    !A subroutine to rebalance the BST.
+    !This means to redistribute the data
+    !more evenly in the tree so that 
+    !lookup of elements take the least
+    !amount of time. This means tree is shallow
+    !and less nodes with single leaf connected.
 
     CLASS(BST), INTENT(INOUT) :: self
 
@@ -311,6 +320,10 @@ MODULE C_BST
   END SUBROUTINE rebalance_tree
 
   RECURSIVE SUBROUTINE build_balanced_tree(current_node, array, start, end)
+    !a recursive helper subroutine to rebalanc_tree
+    !that redistributes the data stored in the array containing 
+    !the sorted data by key back into the tree. 
+  
     TYPE(tree_node), POINTER :: current_node
     !the array to contain the sorted tree nodes
     TYPE(pair), DIMENSION(:), INTENT(IN) :: array

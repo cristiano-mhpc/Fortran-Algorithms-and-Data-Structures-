@@ -123,17 +123,17 @@ for various data structures </figcaption>
 
 * The rebalancing procedure in the **rebalanced BST**  solves this problem. The procedures makes the data in this case is more evenly distributed thereby reducing the lookup time (shown in orange.)
 
-#### Rebalanced vs unbalance BST
+#### Rebalanced vs unbalanced BST
 
 * The lookup performance of BST is reflective of the the structure of the tree. Two indicators of the performant lookup functionality are the number of nodes with a single leaf and the depth of the tree. Both figures measure how well data is evenly distributed along the structure. The following plots show how the rebalancing dramatically alters the structure of the tree and consequently improves performance of the lookup functionality. 
   
-  ![singleaf](singleleaf.png) 
+  ![singleaf](/home/christian/Desktop/MHPC_LECTURES/10_weeks*/P1.6_fortran_24/programming/singleleaf.png) 
 
 <figcaption> Figure 4. Number of nodes with a single leaf for BST before and after rebalancing for different data </figcaption>
 
 
 
-![depth](depths.png)
+![depth](/home/christian/Desktop/MHPC_LECTURES/10_weeks*/P1.6_fortran_24/programming/depths.png)
 
 
 
